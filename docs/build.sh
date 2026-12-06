@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$SCRIPT_DIR"
 
-MD2HTML="$SCRIPT_DIR/md2html.awk"
+MD2HTML="$SCRIPT_DIR/md2html.sh"
 TEMPLATE="$SCRIPT_DIR/template.html"
 
 SKIP_NAMES=("index" "demo")
@@ -166,7 +166,6 @@ strip_frontmatter() {
     fi
 }
 
-[ -f "$SCRIPT_DIR/md2html.sh" ] && mv "$SCRIPT_DIR/md2html.sh" "$SCRIPT_DIR/md2html.awk"
 
 mapfile -t md_files < <(find . -name '*.md' | sort)
 
@@ -213,7 +212,10 @@ for md_file in "${md_files[@]}"; do
     echo "  CONV $md_file -> $html_file"
 
     title="$(get_title "$md_file")"
-    content="$(strip_frontmatter "$md_file" | awk -f "$MD2HTML")"
+    tmp_md="$(mktemp)"
+    strip_frontmatter "$md_file" > "$tmp_md"
+    content="$("$MD2HTML" "$tmp_md")"
+    rm -f "$tmp_md"
     nav="$(echo "$base_nav" | sed "s/class=\"nav-item\"/class=\"nav-item active\"/; t; b; :a; n; s/class=\"nav-item\"/class=\"nav-item active\"/; t; b")"
 
     fill_template "$title" "$content" "$nav" > "$html_file"

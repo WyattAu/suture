@@ -26,6 +26,12 @@ jobs:
         run: bash docs/build.sh
       - name: Copy CNAME
         run: cp docs-site/CNAME docs/CNAME
+      - name: Add llms.txt and robots.txt
+        run: |
+          printf '%s\n' "# Suture" "" "> Core logic of the Suture document and data connector suite. Part of the WyattAu estate." \
+            "## Docs" "" "- [Suture site](https://suture.wyattau.com/)" "- [Source](https://github.com/WyattAu/suture)" \
+            "- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)" "- [Estate tools](https://tools.wyattau.com/)" > ./docs/llms.txt
+          printf '%s\n' "User-agent: *" "Allow: /" > ./docs/robots.txt
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
         with:
