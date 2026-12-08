@@ -1,0 +1,51 @@
+# suture
+
+> A patch-based version control system with semantic merge for structured files. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+
+## Crates
+
+- [suture-cli](https://docs.rs/suture-cli): v5.3.1, A patch-based version control system with semantic merge for structured files
+- [suture-common](https://docs.rs/suture-common): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-connector-airtable](https://docs.rs/suture-connector-airtable): v0.1.1, Core logic of suture
+- [suture-connector-notion](https://docs.rs/suture-connector-notion): v0.1.1, Core logic of suture
+- [suture-core](https://docs.rs/suture-core): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-daemon](https://docs.rs/suture-daemon): v5.1.4, Core logic of suture
+- [suture-driver](https://docs.rs/suture-driver): v5.1.1, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-csv](https://docs.rs/suture-driver-csv): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-docx](https://docs.rs/suture-driver-docx): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-example](https://docs.rs/suture-driver-example): v5.1.1, Core logic of suture
+- [suture-driver-feed](https://docs.rs/suture-driver-feed): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-html](https://docs.rs/suture-driver-html): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-ical](https://docs.rs/suture-driver-ical): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-image](https://docs.rs/suture-driver-image): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-json](https://docs.rs/suture-driver-json): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-markdown](https://docs.rs/suture-driver-markdown): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-otio](https://docs.rs/suture-driver-otio): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-pdf](https://docs.rs/suture-driver-pdf): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-pptx](https://docs.rs/suture-driver-pptx): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-sql](https://docs.rs/suture-driver-sql): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-svg](https://docs.rs/suture-driver-svg): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-toml](https://docs.rs/suture-driver-toml): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-xlsx](https://docs.rs/suture-driver-xlsx): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-xml](https://docs.rs/suture-driver-xml): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-driver-yaml](https://docs.rs/suture-driver-yaml): v5.1.1, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-git-bridge](https://docs.rs/suture-git-bridge): v0.0.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-hub](https://docs.rs/suture-hub): v5.3.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-lsp](https://docs.rs/suture-lsp): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-merge](https://docs.rs/suture-merge): v5.1.3, Core logic of suture
+- [suture-ooxml](https://docs.rs/suture-ooxml): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-platform](https://docs.rs/suture-platform): v0.2.2, Core logic of suture
+- [suture-plugin-sdk](https://docs.rs/suture-plugin-sdk): v0.1.2, Core logic of suture
+- [suture-protocol](https://docs.rs/suture-protocol): v5.1.0, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-raft](https://docs.rs/suture-raft): v5.1.1, Core logic of suture
+- [suture-s3](https://docs.rs/suture-s3): v5.1.1, Core logic of suture
+- [suture-tui](https://docs.rs/suture-tui): v5.1.1, A patch-based version control system with semantic merge and format-aware drivers
+- [suture-vfs](https://docs.rs/suture-vfs): v5.1.1, Core logic of suture
+- [suture-wasm-plugin](https://docs.rs/suture-wasm-plugin): v0.1.1, Core logic of suture
+
+## Docs
+
+- [suture site](https://suture.wyattau.com/)
+- [Source](https://github.com/WyattAu/suture)
+- [Wyatt's Notes hub](https://wyattsnotes.wyattau.com/)
+- [Estate tools](https://tools.wyattau.com/)
