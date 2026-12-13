@@ -94,18 +94,24 @@ jobs:
 
       - name: Sign artifact (Linux/macOS)
         if: env.GPG_PRIVATE_KEY != '' && runner.os != 'Windows'
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: |
-          echo "${{ secrets.GPG_PRIVATE_KEY }}" | gpg --import --batch --passphrase "${{ secrets.GPG_PASSPHRASE }}"
-          gpg --batch --yes --passphrase "${{ secrets.GPG_PASSPHRASE }}" --armor --detach-sign suture-${{ matrix.asset_suffix }}.tar.gz
+          echo "${GPG_PRIVATE_KEY}" | gpg --import --batch --passphrase "${GPG_PASSPHRASE}"
+          gpg --batch --yes --passphrase "${GPG_PASSPHRASE}" --armor --detach-sign suture-${{ matrix.asset_suffix }}.tar.gz
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
 
       - name: Sign artifact (Windows)
         if: env.GPG_PRIVATE_KEY != '' && runner.os == 'Windows'
         shell: pwsh
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: |
-          echo "${{ secrets.GPG_PRIVATE_KEY }}" | gpg --import --batch --passphrase "${{ secrets.GPG_PASSPHRASE }}"
-          gpg --batch --yes --passphrase "${{ secrets.GPG_PASSPHRASE }}" --armor --detach-sign suture-${{ matrix.asset_suffix }}.zip
+          echo "${GPG_PRIVATE_KEY}" | gpg --import --batch --passphrase "${GPG_PASSPHRASE}"
+          gpg --batch --yes --passphrase "${GPG_PASSPHRASE}" --armor --detach-sign suture-${{ matrix.asset_suffix }}.zip
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
 
