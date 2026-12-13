@@ -269,6 +269,7 @@ jobs:
   # ── Build and push Docker image to GHCR ──────────────────────────
   docker:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     needs: [build]
     if: github.event_name != 'pull_request'
     permissions:
@@ -299,6 +300,8 @@ jobs:
   release:
     needs: [build, publish-crates, publish-npm, publish-pip, source-tarball, docker]
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 15
 
     steps:

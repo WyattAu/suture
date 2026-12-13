@@ -19,6 +19,7 @@ concurrency:
 jobs:
   baseline:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     if: github.event_name == 'push'
     steps:
       - uses: actions/checkout@900f2210b1d28bbbd0bd22d17926b9e224e8f231
@@ -46,6 +47,7 @@ jobs:
 
   compare:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     if: github.event_name == 'pull_request'
     steps:
       - uses: actions/checkout@900f2210b1d28bbbd0bd22d17926b9e224e8f231
