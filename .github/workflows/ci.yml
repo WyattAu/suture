@@ -17,71 +17,12 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  lint:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-
-    steps:
-      - uses: actions/checkout@900f2210b1d28bbbd0bd22d17926b9e224e8f231
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-
-      - name: Cache Cargo artifacts
-        uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32
-
-      - name: Install protoc (for suture-hub gRPC)
-        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
-
-      - name: Check formatting
-        run: cargo fmt --all -- --check
-
-      - name: Clippy (stable)
-        run: cargo clippy --workspace --exclude suture-fuzz --exclude suture-py --exclude suture-node --exclude suture-e2e --exclude suture-bench --exclude suture-vfs --exclude suture-lsp --exclude suture-daemon --exclude suture-wasm-plugin -- -D warnings
-
-  test-workspace:
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        toolchain: [stable]
-
-    steps:
-      - uses: actions/checkout@900f2210b1d28bbbd0bd22d17926b9e224e8f231
-
-      - name: Install Rust toolchain (${{ matrix.toolchain }})
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: ${{ matrix.toolchain }}
-
-      - name: Cache Cargo artifacts
-        uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32
-        with:
-          key: ${{ matrix.os }}-${{ matrix.toolchain }}
-
-      - name: Install protoc (for suture-hub gRPC)
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
-
-      - name: Install protoc (macOS)
-        if: runner.os == 'macOS'
-        run: brew install protobuf
-
-      - name: Install protoc (Windows)
-        if: runner.os == 'Windows'
-        run: choco install protoc -y
-
-      - name: Run workspace tests
-        if: runner.os != 'Windows'
-        run: cargo test --workspace --exclude suture-fuzz --exclude suture-py --exclude suture-node --exclude suture-e2e --exclude suture-bench --exclude suture-vfs --exclude suture-lsp --exclude suture-daemon --exclude suture-wasm-plugin
-
-      - name: Run workspace tests (Windows)
-        if: runner.os == 'Windows'
-        run: cargo test --workspace --exclude suture-fuzz --exclude suture-py --exclude suture-node --exclude suture-e2e --exclude suture-bench --exclude suture-vfs --exclude suture-lsp --exclude suture-daemon --exclude suture-wasm-plugin
+  gate:
+    # CI-CORE C1: fmt/clippy/test from the shared kit; exclude = bindings
+    # and special-target members that need python/node/wasm toolchains.
+    uses: WyattAu/engineering-standards/.github/workflows/rust-kit.yml@kit-v1
+    with:
+      exclude: '["suture-fuzz","suture-py","suture-node","suture-e2e","suture-bench","suture-vfs","suture-lsp","suture-daemon","suture-wasm-plugin"]'
 
   test-cli:
     runs-on: ${{ matrix.os }}
@@ -152,7 +93,7 @@ jobs:
   build-release:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    needs: [lint, test-workspace, test-cli, test-core]
+    needs: [gate, test-cli, test-core]
 
     steps:
       - uses: actions/checkout@900f2210b1d28bbbd0bd22d17926b9e224e8f231
