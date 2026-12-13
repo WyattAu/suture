@@ -40,6 +40,7 @@ jobs:
     steps:
       - name: Checkout PR
         uses: actions/checkout@900f2210b1d28bbbd0bd22d17926b9e224e8f231
+      - uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
         with:
           fetch-depth: 0
 
