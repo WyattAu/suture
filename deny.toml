@@ -1,0 +1,56 @@
+# Hold record (OMNI-CORE 11e), triaged 2026-12-19.
+# After a 425-crate lockfile refresh, 44 advisories remain in this
+# dependency aggregator. Clusters: unmaintained-only (chrono, ttf-parser,
+# etc.), no-upstream-fix transitive crates (zip, zstd family,
+# crossbeam-epoch pre-patch), and the dalek AVX-512 advisory whose fix is
+# the cross-repo dalek-5 chain release.
+# Owner: @WyattAu. Review: 2027-02-01.
+# Exit criteria: each entry either disappears via an upstream release or
+# gets a per-ID reachability analysis.
+[advisories]
+ignore = [
+  "RUSTSEC-2023-0071",
+  "RUSTSEC-2024-0436",
+  "RUSTSEC-2024-0449",
+  "RUSTSEC-2026-0176",
+  "RUSTSEC-2026-0177",
+  "RUSTSEC-2026-0187",
+  "RUSTSEC-2026-0192",
+  "RUSTSEC-2026-0194",
+  "RUSTSEC-2026-0195",
+  "RUSTSEC-2026-0222",
+  "RUSTSEC-2026-0269",
+  "RUSTSEC-2026-0316",
+  "RUSTSEC-2026-0327",
+  "RUSTSEC-2026-0359",
+  "RUSTSEC-2026-0362",
+  "RUSTSEC-2026-0363",
+  "RUSTSEC-2026-0367",
+  "RUSTSEC-2026-0368",
+  "RUSTSEC-2026-0369",
+  "RUSTSEC-2026-0379",
+  "RUSTSEC-2026-0387",
+  "RUSTSEC-2026-0424",
+  "RUSTSEC-2026-0429",
+  "RUSTSEC-2026-0459",
+  "RUSTSEC-2026-0542",
+  "RUSTSEC-2026-0543",
+  "RUSTSEC-2026-0545",
+  "RUSTSEC-2026-0548",
+  "RUSTSEC-2026-0566",
+  "RUSTSEC-2026-0567",
+  "RUSTSEC-2026-0569",
+  "RUSTSEC-2026-0571",
+  "RUSTSEC-2026-0620",
+  "RUSTSEC-2026-0633",
+  "RUSTSEC-2026-0634",
+  "RUSTSEC-2026-0637",
+  "RUSTSEC-2026-0638",
+  "RUSTSEC-2026-0639",
+  "RUSTSEC-2026-0640",
+  "RUSTSEC-2026-0642",
+  "RUSTSEC-2026-0646",
+  "RUSTSEC-2026-0648",
+  "RUSTSEC-2026-0691",
+  "RUSTSEC-2026-0693",
+]
